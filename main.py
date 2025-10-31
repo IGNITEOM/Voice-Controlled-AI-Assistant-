@@ -5,7 +5,18 @@ import wikipedia
 import webbrowser
 import os
 import pyjokes
+import pyaudio
 
+r = sr.Recognizer()
+with sr.Microphone() as source:
+    print("Listening...")
+    audio = r.listen(source)
+    try:
+        query = r.recognize_google(audio, language='en-in')
+        print("You said:", query)
+    except:
+        print("Sorry, could not understand")
+        
 def speak(text):
     print(f"Assistant: {text}")
     try:
@@ -19,15 +30,25 @@ def wish_user():
 
     hour = int(datetime.datetime.now().hour)
     if hour < 12:
-        speak("Good Morning!")
+        speak("Good Morning !")
     elif hour < 18:
-        speak("Good Afternoon!")
+        speak("Good Afternoon !")
     else:
-        speak("Good Evening!")
-    speak("I am your voice assistant. How can I help you today?")
+        speak("Good Evening !")
+    speak("I am your voice assistant . How can I help you today?")
 
 def take_command():
-    return input("You (type your command): ").lower()
+    r = sr.Recognizer()
+    with sr.Microphone() as source:
+        print("Listening...")
+        audio = r.listen(source)
+        try:
+            query = r.recognize_google(audio, language='en-in')
+            print("You said:", query)
+            return query.lower()
+        except:
+            print("Sorry, could not understand")
+            return ""
 
 def run_assistant():
     wish_user()
@@ -35,11 +56,11 @@ def run_assistant():
         query = take_command()
 
         if 'wikipedia' in query:
-            speak("Searching Wikipedia...")
+            speak("OK . I'm on it!")
             query = query.replace("wikipedia", "")
             try:
                 result = wikipedia.summary(query, sentences=2)
-                speak("According to Wikipedia:")
+                speak("According to Me:")
                 speak(result)
             except:
                 speak("Sorry, I couldn't find anything.")
@@ -61,7 +82,7 @@ def run_assistant():
             speak(joke)
 
         elif 'exit' in query or 'bye' in query:
-            speak("Goodbye! Have a nice day!")
+            speak("Goodbye! Have a nice day !")
             break
 
         else:
